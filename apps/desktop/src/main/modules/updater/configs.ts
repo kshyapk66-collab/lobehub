@@ -1,6 +1,5 @@
 import type { UpdateChannel } from '@lobechat/electron-client-ipc';
 
-import { isDev } from '@/const/env';
 import { getDesktopEnv } from '@/env';
 
 // Build-time default channel, can be overridden at runtime via store
@@ -24,7 +23,9 @@ export const updaterConfig = {
     autoDownloadUpdate: true,
     checkUpdateInterval: 60 * 60 * 1000, // 1 hour
   },
-  enableAppUpdate: !isDev,
+  // 4LE fork: never auto-update from LobeHub's server — an official release
+  // would replace this custom build. New builds come from the fork.
+  enableAppUpdate: false,
 };
 
 export const getSparkleFeedUrl = (baseUrl: string, channel: UpdateChannel) =>

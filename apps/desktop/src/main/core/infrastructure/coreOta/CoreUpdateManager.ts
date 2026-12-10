@@ -397,7 +397,9 @@ export class CoreUpdateManager {
   checkBeforeFirstLaunch = async (
     update: (state: StartupUpdateProgress) => void,
   ): Promise<StartupUpdateOutcome> => {
-    if (!this.enabled) throw new Error(`Core OTA unavailable: ${this.disabledReasons.join(', ')}`);
+    // 4LE fork: no LobeHub update server is configured, so there is no core
+    // to fetch — boot with the bundled core instead of blocking the app.
+    if (!this.enabled) return 'ready';
     const outcome = await this.runCheck(update);
     if (outcome === 'needs-full-release') return 'full-update';
     if (outcome === 'staged') return 'relaunch';
