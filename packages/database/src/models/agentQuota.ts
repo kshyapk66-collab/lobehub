@@ -736,6 +736,38 @@ export class AgentQuotaUsageLedgerModel {
       );
     return Number(r?.total ?? 0);
   };
+
+  /**
+   * All-time totals for an account: token classes, cost, turns, last turn.
+   * Read model for the Usage tab.
+   */
+  sumByAccount = async (accountId: string) => {
+    const [r] = await this.db
+      .select({
+        cacheReadTokens: sql<number>`coalesce(sum(${agentQuotaUsageLedger.cacheReadTokens}), 0)`,
+        cacheWriteTokens: sql<number>`coalesce(sum(${agentQuotaUsageLedger.cacheWriteTokens}), 0)`,
+        costUsd: sql<number>`coalesce(sum(${agentQuotaUsageLedger.costUsd}), 0)`,
+        inputTokens: sql<number>`coalesce(sum(${agentQuotaUsageLedger.inputTokens}), 0)`,
+        lastTurnAt: sql<Date | null>`max(${agentQuotaUsageLedger.occurredAt})`,
+        outputTokens: sql<number>`coalesce(sum(${agentQuotaUsageLedger.outputTokens}), 0)`,
+        reasoningTokens: sql<number>`coalesce(sum(${agentQuotaUsageLedger.reasoningTokens}), 0)`,
+        turns: sql<number>`count(*)`,
+      })
+      .from(agentQuotaUsageLedger)
+      .where(and(this.mine(), eq(agentQuotaUsageLedger.accountId, accountId)));
+    return r;
+  };
+
+  /**
+   * Usage reset: delete every ledger row for an account. Scoped to the
+   * caller's workspace; snapshots, calibrations and the account itself are
+   * untouched.
+   */
+  deleteByAccount = async (accountId: string) =>
+    this.db
+      .delete(agentQuotaUsageLedger)
+      .where(and(this.mine(), eq(agentQuotaUsageLedger.accountId, accountId)))
+      .returning({ id: agentQuotaUsageLedger.id });
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -796,6 +828,16 @@ export class AgentQuotaWindowModel {
       .where(and(this.mine(), eq(agentQuotaWindows.accountId, accountId)))
       .orderBy(desc(agentQuotaWindows.resetsAt))
       .limit(limit);
+
+  /**
+   * Usage reset: delete every window for an account. Scoped to the caller's
+   * workspace; calibrations and the account itself are untouched.
+   */
+  deleteByAccount = async (accountId: string) =>
+    this.db
+      .delete(agentQuotaWindows)
+      .where(and(this.mine(), eq(agentQuotaWindows.accountId, accountId)))
+      .returning({ id: agentQuotaWindows.id });
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

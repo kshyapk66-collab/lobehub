@@ -17,8 +17,12 @@ interface ResolveInitialScreenInput {
  *
  * 1. `requested` from the URL — explicit deep-link wins.
  * 2. `saved` — a mid-flow user resumes where they left off.
- * 3. `Login` if the user has previously completed onboarding.
- * 4. `Welcome` for first-time users.
+ * 3. `Welcome` for everyone.
+ *
+ * There is no Login step in desktop onboarding anymore: the app opens
+ * without signing in, and sign-in happens later via Settings → Connection.
+ * A stale `Login` value (saved before the step was removed, or a deep link)
+ * therefore resolves to `Welcome` instead of a sign-in wall.
  *
  * On non-macOS, `Permissions` is rewritten to `KeepAwake` since the macOS-only
  * screen has no useful content.
@@ -29,9 +33,11 @@ export const resolveInitialScreen = ({
   requested,
   saved,
 }: ResolveInitialScreenInput): DesktopOnboardingScreen => {
-  const fallback = everCompleted ? DesktopOnboardingScreen.Login : DesktopOnboardingScreen.Welcome;
+  void everCompleted;
+  const fallback = DesktopOnboardingScreen.Welcome;
   const chosen = requested ?? saved ?? fallback;
 
+  if (chosen === DesktopOnboardingScreen.Login) return DesktopOnboardingScreen.Welcome;
   if (!isMac && chosen === DesktopOnboardingScreen.Permissions) {
     return DesktopOnboardingScreen.KeepAwake;
   }

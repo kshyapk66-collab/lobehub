@@ -465,6 +465,46 @@ export class AgentQuotaService {
   };
 
   /**
+   * All-time usage totals for one account — the Usage tab read model.
+   * Totals match exactly what `resetUsage` clears.
+   */
+  getUsageSummary = async (accountId: string) => {
+    const r = await this.ledger.sumByAccount(accountId);
+    const inputTokens = Number(r?.inputTokens ?? 0);
+    const outputTokens = Number(r?.outputTokens ?? 0);
+    const cacheReadTokens = Number(r?.cacheReadTokens ?? 0);
+    const cacheWriteTokens = Number(r?.cacheWriteTokens ?? 0);
+    const reasoningTokens = Number(r?.reasoningTokens ?? 0);
+    return {
+      cacheReadTokens,
+      cacheWriteTokens,
+      costUsd: Number(r?.costUsd ?? 0),
+      inputTokens,
+      lastTurnAt: r?.lastTurnAt ? new Date(r.lastTurnAt).getTime() : null,
+      outputTokens,
+      reasoningTokens,
+      totalTokens:
+        inputTokens + outputTokens + cacheReadTokens + cacheWriteTokens + reasoningTokens,
+      turns: Number(r?.turns ?? 0),
+    };
+  };
+
+  /**
+   * Usage reset: delete every usage-ledger row and quota window for one
+   * account, in a single transaction. Accounts, snapshots, calibrations and
+   * bindings are untouched — only the recorded spend is cleared.
+   */
+  resetUsage = async (accountId: string) => {
+    const { deletedLedgerRows, deletedWindowRows } = await this.db.transaction(async (tx) => {
+      const scoped = new AgentQuotaService(tx as LobeChatDatabase, this.userId, this.workspaceId);
+      const ledgerRows = await scoped.ledger.deleteByAccount(accountId);
+      const windowRows = await scoped.windows.deleteByAccount(accountId);
+      return { deletedLedgerRows: ledgerRows.length, deletedWindowRows: windowRows.length };
+    });
+    return { accountId, deletedLedgerRows, deletedWindowRows };
+  };
+
+  /**
    * Agent runs still in flight on an account. Only runs that billed it within
    * the last few hours count: an operation left `running` by a crashed client
    * would otherwise stay listed forever.

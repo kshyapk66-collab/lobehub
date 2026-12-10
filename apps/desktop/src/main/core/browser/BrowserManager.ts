@@ -308,12 +308,14 @@ export class BrowserManager {
   async initializeBrowsers() {
     logger.info('Initializing all browsers');
 
-    // A configured remote server only proves that Login completed. The explicit
-    // marker keeps the remaining first-run steps resumable after a relaunch.
+    // First launch opens straight into the main window: sign-in is optional
+    // and happens later via Settings → Connection. A configured remote server
+    // no longer gates first run. The explicit marker keeps an in-progress
+    // onboarding resumable after a relaunch (it is set false when onboarding
+    // mounts and true when it completes).
     const remoteServerConfigCtr = this.app.getController(RemoteServerConfigCtr);
-    const isRemoteServerConfigured = await remoteServerConfigCtr.isRemoteServerConfigured();
     const desktopOnboardingCompleted = this.app.storeManager.get('desktopOnboardingCompleted');
-    const isOnboardingCompleted = isRemoteServerConfigured && desktopOnboardingCompleted !== false;
+    const isOnboardingCompleted = desktopOnboardingCompleted !== false;
 
     Object.values(appBrowsers).forEach((browser: BrowserWindowOpts) => {
       logger.debug(`Initializing browser: ${browser.identifier}`);

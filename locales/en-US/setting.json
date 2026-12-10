@@ -4933,5 +4933,20 @@
   "workspaceSetting.tab.labels": "Labels",
   "workspaceSetting.tab.members": "Members",
   "workspaceSetting.tab.skill": "Skills",
-  "workspaceSetting.tab.teams": "Teams"
+  "workspaceSetting.tab.teams": "Teams",
+  "usage.costUsd": "Cost (USD)",
+  "usage.empty.desc": "Sign in to a server to see usage.",
+  "usage.empty.title": "No usage yet",
+  "usage.inputTokens": "Input tokens",
+  "usage.lastUsed": "Last used",
+  "usage.loadFailed": "Couldn't load usage. Check your connection and try again.",
+  "usage.never": "Never",
+  "usage.outputTokens": "Output tokens",
+  "usage.reset": "Reset Usage",
+  "usage.resetConfirm.content": "This permanently deletes {{turns}} recorded turns ({{tokens}} tokens, ${{cost}}) for this account. Accounts, snapshots and calibrations are not affected.",
+  "usage.resetConfirm.ok": "Reset",
+  "usage.resetConfirm.title": "Reset usage?",
+  "usage.resetFailed": "Couldn't reset usage. Please try again.",
+  "usage.totalTokens": "Total tokens",
+  "usage.turns": "Turns"
 }

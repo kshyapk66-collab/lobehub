@@ -469,6 +469,28 @@ export const agentQuotaRouter = router({
       );
     }),
 
+  /**
+   * All-time usage totals for the Usage tab (tokens, turns, cost, last turn).
+   */
+  getUsageSummary: quotaProcedure
+    .input(z.object({ accountId: z.string() }))
+    .query(async ({ ctx, input }) => {
+      await requireVisibleAccount(ctx, input.accountId);
+      return ctx.quotaService.getUsageSummary(input.accountId);
+    }),
+
+  /**
+   * Usage reset: permanently delete the account's recorded usage (ledger
+   * rows + quota windows). Accounts, snapshots, calibrations and bindings
+   * are untouched.
+   */
+  resetUsage: quotaProcedure
+    .input(z.object({ accountId: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      await requireVisibleAccount(ctx, input.accountId);
+      return ctx.quotaService.resetUsage(input.accountId);
+    }),
+
   /** Agent runs in flight on an account — who is spending it right now. */
   listActiveRuns: quotaProcedure
     .input(z.object({ accountId: z.string() }))

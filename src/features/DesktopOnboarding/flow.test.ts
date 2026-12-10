@@ -5,7 +5,7 @@ import { DesktopOnboardingScreen } from './types';
 
 describe('desktop onboarding flow', () => {
   describe('resolveNextScreen', () => {
-    it('continues from Welcome to Login for a first-time user', () => {
+    it('continues from Welcome to Permissions on macOS for a first-time user', () => {
       expect(
         resolveNextScreen({
           current: DesktopOnboardingScreen.Welcome,
@@ -13,10 +13,32 @@ describe('desktop onboarding flow', () => {
           isAuthenticated: false,
           isMac: true,
         }),
-      ).toBe(DesktopOnboardingScreen.Login);
+      ).toBe(DesktopOnboardingScreen.Permissions);
     });
 
-    it('finishes after Login for a returning user', () => {
+    it('continues from Welcome to KeepAwake on non-macOS for a first-time user', () => {
+      expect(
+        resolveNextScreen({
+          current: DesktopOnboardingScreen.Welcome,
+          everCompleted: false,
+          isAuthenticated: false,
+          isMac: false,
+        }),
+      ).toBe(DesktopOnboardingScreen.KeepAwake);
+    });
+
+    it('continues from a stale Login screen without signing in', () => {
+      expect(
+        resolveNextScreen({
+          current: DesktopOnboardingScreen.Login,
+          everCompleted: false,
+          isAuthenticated: false,
+          isMac: false,
+        }),
+      ).toBe(DesktopOnboardingScreen.KeepAwake);
+    });
+
+    it('continues from a stale Login screen to Permissions on macOS', () => {
       expect(
         resolveNextScreen({
           current: DesktopOnboardingScreen.Login,
@@ -24,29 +46,7 @@ describe('desktop onboarding flow', () => {
           isAuthenticated: true,
           isMac: true,
         }),
-      ).toBeNull();
-    });
-
-    it('continues from Login to Permissions on macOS', () => {
-      expect(
-        resolveNextScreen({
-          current: DesktopOnboardingScreen.Login,
-          everCompleted: false,
-          isAuthenticated: true,
-          isMac: true,
-        }),
       ).toBe(DesktopOnboardingScreen.Permissions);
-    });
-
-    it('continues from Login to KeepAwake on non-macOS', () => {
-      expect(
-        resolveNextScreen({
-          current: DesktopOnboardingScreen.Login,
-          everCompleted: false,
-          isAuthenticated: true,
-          isMac: false,
-        }),
-      ).toBe(DesktopOnboardingScreen.KeepAwake);
     });
 
     it('continues from Permissions to KeepAwake on macOS', () => {
@@ -82,18 +82,7 @@ describe('desktop onboarding flow', () => {
       ).toBeNull();
     });
 
-    it('does not leave Login before authentication succeeds', () => {
-      expect(
-        resolveNextScreen({
-          current: DesktopOnboardingScreen.Login,
-          everCompleted: true,
-          isAuthenticated: false,
-          isMac: true,
-        }),
-      ).toBe(DesktopOnboardingScreen.Login);
-    });
-
-    it('routes an unauthenticated first-time DataMode deep link to Login', () => {
+    it('finishes after DataMode without authentication', () => {
       expect(
         resolveNextScreen({
           current: DesktopOnboardingScreen.DataMode,
@@ -101,18 +90,7 @@ describe('desktop onboarding flow', () => {
           isAuthenticated: false,
           isMac: true,
         }),
-      ).toBe(DesktopOnboardingScreen.Login);
-    });
-
-    it('routes an unauthenticated returning user from DataMode to Login', () => {
-      expect(
-        resolveNextScreen({
-          current: DesktopOnboardingScreen.DataMode,
-          everCompleted: true,
-          isAuthenticated: false,
-          isMac: true,
-        }),
-      ).toBe(DesktopOnboardingScreen.Login);
+      ).toBeNull();
     });
   });
 
@@ -126,13 +104,13 @@ describe('desktop onboarding flow', () => {
       ).toBe(DesktopOnboardingScreen.Welcome);
     });
 
-    it('returns from Permissions to Login', () => {
+    it('returns from Permissions to Welcome', () => {
       expect(
         resolvePreviousScreen({
           current: DesktopOnboardingScreen.Permissions,
           isMac: true,
         }),
-      ).toBe(DesktopOnboardingScreen.Login);
+      ).toBe(DesktopOnboardingScreen.Welcome);
     });
 
     it('returns from DataMode to KeepAwake', () => {

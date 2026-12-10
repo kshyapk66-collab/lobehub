@@ -15,7 +15,7 @@ describe('resolveInitialScreen', () => {
     ).toBe(DesktopOnboardingScreen.Welcome);
   });
 
-  it('returns Login for a returning user with no saved or requested screen', () => {
+  it('returns Welcome for a returning user with no saved or requested screen', () => {
     expect(
       resolveInitialScreen({
         everCompleted: true,
@@ -23,7 +23,29 @@ describe('resolveInitialScreen', () => {
         requested: null,
         saved: null,
       }),
-    ).toBe(DesktopOnboardingScreen.Login);
+    ).toBe(DesktopOnboardingScreen.Welcome);
+  });
+
+  it('resolves a saved Login screen to Welcome', () => {
+    expect(
+      resolveInitialScreen({
+        everCompleted: true,
+        isMac: true,
+        requested: null,
+        saved: DesktopOnboardingScreen.Login,
+      }),
+    ).toBe(DesktopOnboardingScreen.Welcome);
+  });
+
+  it('resolves a requested Login screen to Welcome', () => {
+    expect(
+      resolveInitialScreen({
+        everCompleted: false,
+        isMac: true,
+        requested: DesktopOnboardingScreen.Login,
+        saved: null,
+      }),
+    ).toBe(DesktopOnboardingScreen.Welcome);
   });
 
   it('prefers the saved in-progress screen over the fallback', () => {

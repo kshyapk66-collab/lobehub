@@ -6,42 +6,49 @@ interface ResolveAdjacentScreenInput {
 }
 
 interface ResolveNextScreenInput extends ResolveAdjacentScreenInput {
+  // Retained for callers: onboarding no longer gates on sign-in, so these
+  // are read by no step anymore.
   everCompleted: boolean;
   isAuthenticated: boolean;
 }
 
+/**
+ * Desktop first-run steps. Sign-in is NOT one of them: the app opens without
+ * an account, and sign-in to a remote server happens later via
+ * Settings → Connection (LoginStep in `status` mode). `Login` stays in the
+ * enum only so a stale saved/deep-linked screen resolves to a real step
+ * instead of a dead end.
+ */
 const getDesktopOnboardingFlow = (isMac: boolean) =>
   isMac
     ? [
         DesktopOnboardingScreen.Welcome,
-        DesktopOnboardingScreen.Login,
         DesktopOnboardingScreen.Permissions,
         DesktopOnboardingScreen.KeepAwake,
         DesktopOnboardingScreen.DataMode,
       ]
     : [
         DesktopOnboardingScreen.Welcome,
-        DesktopOnboardingScreen.Login,
         DesktopOnboardingScreen.KeepAwake,
         DesktopOnboardingScreen.DataMode,
       ];
 
 export const resolveNextScreen = ({
   current,
-  everCompleted,
-  isAuthenticated,
   isMac,
 }: ResolveNextScreenInput): DesktopOnboardingScreen | null => {
-  if (current === DesktopOnboardingScreen.Login && !isAuthenticated) {
-    return DesktopOnboardingScreen.Login;
+  // A stale Login screen (saved before the step was removed, or a deep link)
+  // continues without signing in, like any other step.
+  if (current === DesktopOnboardingScreen.Login) {
+    const flow = getDesktopOnboardingFlow(isMac);
+    return flow[1] ?? null;
   }
-  if (everCompleted && current === DesktopOnboardingScreen.Login) return null;
 
   const flow = getDesktopOnboardingFlow(isMac);
   const index = flow.indexOf(current);
   const next = flow[index + 1] ?? null;
 
-  return next ?? (isAuthenticated ? null : DesktopOnboardingScreen.Login);
+  return next;
 };
 
 export const resolvePreviousScreen = ({
@@ -50,5 +57,5 @@ export const resolvePreviousScreen = ({
 }: ResolveAdjacentScreenInput): DesktopOnboardingScreen => {
   const flow = getDesktopOnboardingFlow(isMac);
   const index = flow.indexOf(current);
-  return flow[Math.max(0, index - 1)] ?? DesktopOnboardingScreen.Login;
+  return flow[Math.max(0, index - 1)] ?? DesktopOnboardingScreen.Welcome;
 };

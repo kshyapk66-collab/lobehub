@@ -89,6 +89,14 @@ class AgentQuotaService {
   listUsageTurns = async (accountId: string, sinceDays?: number) =>
     lambdaClient.agentQuota.listUsageTurns.query({ accountId, sinceDays });
 
+  /** All-time usage totals for the Usage tab (tokens, turns, cost, last turn). */
+  getUsageSummary = async (accountId: string) =>
+    lambdaClient.agentQuota.getUsageSummary.query({ accountId });
+
+  /** Delete an account's recorded usage (ledger rows + quota windows). */
+  resetUsage = async (accountId: string) =>
+    lambdaClient.agentQuota.resetUsage.mutate({ accountId });
+
   /** Agent runs in flight on an account, newest turn first. */
   listActiveRuns = async (accountId: string) =>
     lambdaClient.agentQuota.listActiveRuns.query({ accountId });

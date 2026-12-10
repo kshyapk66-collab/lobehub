@@ -4933,5 +4933,20 @@
   "workspaceSetting.tab.labels": "标签",
   "workspaceSetting.tab.members": "成员",
   "workspaceSetting.tab.skill": "技能",
-  "workspaceSetting.tab.teams": "团队"
+  "workspaceSetting.tab.teams": "团队",
+  "usage.costUsd": "费用 (USD)",
+  "usage.empty.desc": "登录服务器后即可查看用量。",
+  "usage.empty.title": "暂无用量",
+  "usage.inputTokens": "输入 Token",
+  "usage.lastUsed": "上次使用",
+  "usage.loadFailed": "无法加载用量，请检查网络后重试。",
+  "usage.never": "从未",
+  "usage.outputTokens": "输出 Token",
+  "usage.reset": "重置用量",
+  "usage.resetConfirm.content": "此操作将永久删除该账号已记录的 {{turns}} 轮对话（{{tokens}} Token，${{cost}}）。账号、快照和校准数据不受影响。",
+  "usage.resetConfirm.ok": "重置",
+  "usage.resetConfirm.title": "重置用量？",
+  "usage.resetFailed": "无法重置用量，请重试。",
+  "usage.totalTokens": "总 Token",
+  "usage.turns": "对话轮次"
 }
