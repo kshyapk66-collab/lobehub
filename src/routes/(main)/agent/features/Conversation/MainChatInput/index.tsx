@@ -40,8 +40,11 @@ const MainChatInput = memo(() => {
     : contextWindowRightActions;
 
   // The model chip lives on the right, next to Send (see rightActions); the
-  // left bar keeps the "+" menu, dictation and the expand toggle.
-  const leftActions: ActionKeys[] = useMemo(() => ['plus', 'voiceDictation'], []);
+  // left bar keeps the "+" menu, dictation, voice assistant and the expand toggle.
+  const leftActions: ActionKeys[] = useMemo(
+    () => ['plus', 'voiceDictation', 'voiceAssistant'],
+    [],
+  );
 
   return (
     <>

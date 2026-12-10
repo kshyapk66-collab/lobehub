@@ -83,11 +83,14 @@ const AppsPage = () => {
               <Text style={{ marginTop: 8 }} type="secondary">
                 {t('apps.mobile.desc')}
               </Text>
-              <div className={styles.ctaRow}>
-                <Button onClick={() => openExternal(DOWNLOAD_URL.mobile)}>
-                  {t('apps.mobile.cta')}
-                </Button>
-              </div>
+              {/* Free-only desktop: no link out to the LobeHub mobile download page. */}
+              {!isDesktop && (
+                <div className={styles.ctaRow}>
+                  <Button onClick={() => openExternal(DOWNLOAD_URL.mobile)}>
+                    {t('apps.mobile.cta')}
+                  </Button>
+                </div>
+              )}
             </div>
             <MobileScene />
           </article>

@@ -50,7 +50,7 @@ const OnboardingContainer: FC<PropsWithChildren> = ({ children }) => {
           </Flexbox>
           <Center padding={24}>
             <Text align={'center'} type={'secondary'}>
-              © 2026 LobeHub. All rights reserved.
+              © 2026 4LE. All rights reserved.
             </Text>
           </Center>
         </Flexbox>

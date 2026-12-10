@@ -4076,6 +4076,21 @@ export default {
     'Unsupported file type: {{files}}. Supported images: JPG, PNG, GIF, WebP. Supported documents include PDF, Word, Excel, PowerPoint, Markdown, text, CSV, JSON, and code files.',
   'upload.validation.videoSizeExceeded':
     'Video file size must not exceed {{maxSize}}. Current file size is {{actualSize}}.',
+  'voiceAssistant.action': 'Talk with voice',
+  'voiceAssistant.dismiss': 'Dismiss voice error',
+  'voiceAssistant.error.MICROPHONE_NOT_SUPPORTED':
+    'Voice chat is not supported in this browser.',
+  'voiceAssistant.error.MICROPHONE_PERMISSION_DENIED':
+    'Microphone access was denied. Allow the microphone and try again.',
+  'voiceAssistant.error.SPEECH_SERVICE_ERROR':
+    'Voice chat stopped because of a speech error. Try again.',
+  'voiceAssistant.listening': 'Listening…',
+  'voiceAssistant.otherAudioModeActive': 'Another voice input is active',
+  'voiceAssistant.replyInProgress': 'Wait for the reply to finish',
+  'voiceAssistant.speaking': 'Speaking…',
+  'voiceAssistant.statusLabel': 'Voice assistant status',
+  'voiceAssistant.stop': 'Stop voice chat',
+  'voiceAssistant.thinking': 'Thinking…',
   'voiceDictation.action': 'Dictate with microphone',
   'voiceDictation.cancel': 'Cancel dictation',
   'voiceDictation.connecting': 'Connecting…',

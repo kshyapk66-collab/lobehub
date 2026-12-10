@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import { DOWNLOAD_URL, GITHUB, GITHUB_ISSUES, OFFICIAL_SITE } from '@lobechat/const/url';
+import { DOWNLOAD_URL } from '@lobechat/const/url';
 import type { TrayNavigationSnapshot } from '@lobechat/electron-client-ipc';
 import type { MenuItemConstructorOptions } from 'electron';
 import { app, clipboard, Menu, shell } from 'electron';
@@ -269,28 +269,11 @@ export class MacOSMenu extends BaseMenuPlatform implements IMenuPlatform {
         ],
       },
       {
+        // Free-only desktop: no links out to the website, the GitHub repo,
+        // or the issue tracker.
         label: t('help.title'),
         role: 'help',
         submenu: [
-          {
-            click: async () => {
-              await shell.openExternal(OFFICIAL_SITE);
-            },
-            label: t('help.visitWebsite'),
-          },
-          {
-            click: async () => {
-              await shell.openExternal(GITHUB);
-            },
-            label: t('help.githubRepo'),
-          },
-          {
-            click: async () => {
-              await shell.openExternal(GITHUB_ISSUES);
-            },
-            label: t('help.reportIssue'),
-          },
-          { type: 'separator' },
           {
             click: () => {
               this.app.browserManager.retrieveByIdentifier('processExplorer').show();

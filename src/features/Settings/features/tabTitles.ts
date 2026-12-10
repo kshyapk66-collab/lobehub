@@ -22,6 +22,8 @@ export const SETTINGS_TAB_TITLE_KEYS: Partial<Record<SettingsTabs, TitleKey>> = 
   [SettingsTabs.Credits]: ['subscription', 'tab.credits'],
   [SettingsTabs.Devices]: ['setting', 'devices.title'],
   [SettingsTabs.Environments]: ['setting', 'tab.environmentsAndCreds'],
+  // 4LE fork: built-in keys page title.
+  [SettingsTabs.FourLEKeys]: ['setting', 'tab.fourleKeys'],
   [SettingsTabs.SubscriptionAccounts]: ['setting', 'tab.subscriptionAccounts'],
   [SettingsTabs.Hotkey]: ['setting', 'tab.hotkey'],
   [SettingsTabs.Labels]: ['setting', 'tab.labels'],

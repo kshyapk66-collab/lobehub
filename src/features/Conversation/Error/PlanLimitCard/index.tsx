@@ -1,4 +1,5 @@
 import { BRANDING_URL } from '@lobechat/business-const';
+import { isDesktop } from '@lobechat/const';
 import { ChatErrorType, Plans } from '@lobechat/types';
 import { Avatar, Button, Center, Flexbox, Text } from '@lobehub/ui';
 import { cssVar } from '@lobehub/ui/stylex/cssVar.stylex';
@@ -6,6 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { contextSelectors, useConversationStore } from '@/features/Conversation/store';
 import { densityTokens } from '@/styles/density.stylex';
 
 import {
@@ -15,6 +17,7 @@ import {
   isKnownPlan,
   type PlanLimitPricingBasis,
 } from './budget';
+import { useStartFree } from './useStartFree';
 
 /** Plans with a `plans.plan.<id>.title` locale key */
 const PLAN_TITLE_KEYS = {
@@ -83,13 +86,25 @@ interface PlanLimitCardProps {
  * Lightweight fallback for cloud billing errors. Used in builds without the
  * business override (e.g. desktop), so it only reads the budget snapshot from
  * the error body and links to the web plans page instead of fetching live
- * subscription state.
+ * subscription state. On the free-only desktop the upgrade button is hidden:
+ * there is no paid plan to upgrade to, so retry is the only action — and the
+ * insufficient-balance card offers "Start Free" instead, which moves this
+ * chat to the local device + a free model on the user's own key and retries.
  */
 const PlanLimitCard = memo<PlanLimitCardProps>(({ errorBody, errorType, onRetry }) => {
   const { t } = useTranslation('subscription');
 
   const context = getBudgetContextFromErrorBody(errorBody);
   const isInsufficientBudget = errorType === ChatErrorType.InsufficientBudgetForModel;
+
+  // This conversation's agent + topic, for the free switch (see `useStartFree`).
+  const conversationAgentId = useConversationStore(contextSelectors.agentId);
+  const conversationTopicId = useConversationStore(contextSelectors.topicId);
+  const { canStartFree, handleStartFree, isStartingFree } = useStartFree({
+    agentId: conversationAgentId,
+    onRetry,
+    topicId: conversationTopicId,
+  });
 
   const planAtError = isKnownPlan(context?.planAtError) ? context.planAtError : Plans.Free;
 
@@ -158,7 +173,7 @@ const PlanLimitCard = memo<PlanLimitCardProps>(({ errorBody, errorType, onRetry 
         )}
 
         <Flexbox gap={8} width={'100%'}>
-          {BRANDING_URL.subscription && (
+          {!isDesktop && BRANDING_URL.subscription && (
             <Button
               block
               href={BRANDING_URL.subscription}
@@ -168,6 +183,17 @@ const PlanLimitCard = memo<PlanLimitCardProps>(({ errorBody, errorType, onRetry 
               variant={'primary'}
             >
               {upgradeLabel}
+            </Button>
+          )}
+          {isInsufficientBudget && canStartFree && (
+            <Button
+              block
+              loading={isStartingFree}
+              size={'large'}
+              variant={'primary'}
+              onClick={handleStartFree}
+            >
+              {t('limitation.insufficientBudget.startFree')}
             </Button>
           )}
           <Button block size={'large'} onClick={onRetry}>

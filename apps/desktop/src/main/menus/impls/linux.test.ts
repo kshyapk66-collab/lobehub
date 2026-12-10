@@ -383,28 +383,16 @@ describe('LinuxMenu', () => {
       expect(shell.openExternal).toHaveBeenCalledWith(DOWNLOAD_URL.default);
     });
 
-    it('should handle visit website click', async () => {
+    it('should not offer external links in the Help menu (free-only desktop)', () => {
       linuxMenu.buildAndSetAppMenu();
 
       const template = (Menu.buildFromTemplate as any).mock.calls[0][0];
       const helpMenu = template.find((item: any) => item.label === 'Help');
-      const visitWebsiteItem = helpMenu.submenu.find((item: any) => item.label === 'Visit Website');
+      const externalItems = helpMenu.submenu.filter((item: any) =>
+        ['Visit Website', 'GitHub Repository'].includes(item.label),
+      );
 
-      expect(visitWebsiteItem).toBeDefined();
-      await visitWebsiteItem.click();
-      expect(shell.openExternal).toHaveBeenCalledWith('https://lobehub.com');
-    });
-
-    it('should handle github repo click', async () => {
-      linuxMenu.buildAndSetAppMenu();
-
-      const template = (Menu.buildFromTemplate as any).mock.calls[0][0];
-      const helpMenu = template.find((item: any) => item.label === 'Help');
-      const githubItem = helpMenu.submenu.find((item: any) => item.label === 'GitHub Repository');
-
-      expect(githubItem).toBeDefined();
-      await githubItem.click();
-      expect(shell.openExternal).toHaveBeenCalledWith('https://github.com/lobehub/lobehub');
+      expect(externalItems).toHaveLength(0);
     });
 
     it('should handle about dialog click', () => {

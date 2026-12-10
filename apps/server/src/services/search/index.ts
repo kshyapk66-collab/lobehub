@@ -71,6 +71,12 @@ export const resolveOrderedChannels = (
 
 export interface SearchServiceOptions {
   /**
+   * The caller's saved Tavily key (4LE fork, from the 4LE Keys settings page).
+   * When set, the Tavily channel is usable even if `SEARCH_PROVIDERS` does not
+   * list it, and it is tried first when the user has no channel preference.
+   */
+  tavilyApiKey?: string;
+  /**
    * User-level ordered channel preferences (search providers / crawler impls).
    * Each list is intersected with the server-enabled set and reordered by the
    * user's priority; missing or fully-filtered lists fall back to the env order.
@@ -116,6 +122,7 @@ const getMemorySnapshot = () => {
  */
 export class SearchService {
   private searchImpList: SearchServiceImpl[];
+  private tavilyApiKey?: string;
   private userChannels?: UserChannelPreferences;
 
   private get crawlerOptions(): { impls: string[]; urlRuleImpls?: string[] } {
@@ -153,12 +160,13 @@ export class SearchService {
 
   constructor(options: SearchServiceOptions = {}) {
     this.userChannels = options.userChannels;
+    this.tavilyApiKey = options.tavilyApiKey?.trim() || undefined;
 
     const impls = this.searchImpls;
     this.searchImpList =
       impls.length > 0
-        ? impls.map((impl) => createSearchServiceImpl(impl))
-        : [createSearchServiceImpl()];
+        ? impls.map((impl) => createSearchServiceImpl(impl, { tavilyApiKey: this.tavilyApiKey }))
+        : [createSearchServiceImpl(undefined, { tavilyApiKey: this.tavilyApiKey })];
   }
 
   /**
@@ -275,14 +283,27 @@ export class SearchService {
   private get searchImpls() {
     const enabledFromEnv = parseImplEnv(toolsEnv.SEARCH_PROVIDERS);
 
-    // No user preference → preserve current behavior exactly: forward the env
-    // list as-is (possibly empty, letting the constructor apply its own default).
-    if (!this.userChannels?.searchProviders?.length) return enabledFromEnv as SearchImplType[];
+    // 4LE fork: a saved user Tavily key enables the Tavily channel even when
+    // the server env does not list it — a key nobody can select would be dead
+    // storage. The explicit user channel order below still wins when set.
+    const enabledSet =
+      enabledFromEnv.length > 0 ? [...enabledFromEnv] : [...DEFAULT_SEARCH_IMPLS];
+    if (this.tavilyApiKey && !enabledSet.includes('tavily')) {
+      enabledSet.push('tavily');
+    }
 
-    // When search providers aren't configured via env, the effective enabled set
-    // is the runtime's built-in default (SearXNG) — intersect against that so a
-    // user preference still resolves in a default deployment.
-    const enabledSet = enabledFromEnv.length > 0 ? enabledFromEnv : DEFAULT_SEARCH_IMPLS;
+    // No user preference → preserve current behavior exactly, except that a
+    // saved Tavily key is tried first (the user entered it to use Tavily),
+    // with the env channels as fallback.
+    if (!this.userChannels?.searchProviders?.length) {
+      if (this.tavilyApiKey) {
+        return [
+          'tavily',
+          ...enabledSet.filter((id) => id !== 'tavily'),
+        ] as SearchImplType[];
+      }
+      return enabledSet as SearchImplType[];
+    }
 
     return resolveOrderedChannels(
       this.userChannels.searchProviders,

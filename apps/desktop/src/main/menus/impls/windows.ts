@@ -1,6 +1,6 @@
 import path from 'node:path';
 
-import { DOWNLOAD_URL, GITHUB, OFFICIAL_SITE } from '@lobechat/const/url';
+import { DOWNLOAD_URL } from '@lobechat/const/url';
 import type { TrayNavigationSnapshot } from '@lobechat/electron-client-ipc';
 import type { MenuItemConstructorOptions } from 'electron';
 import { app, clipboard, Menu, shell } from 'electron';
@@ -206,21 +206,9 @@ export class WindowsMenu extends BaseMenuPlatform implements IMenuPlatform {
         ],
       },
       {
+        // Free-only desktop: no links out to the website or the GitHub repo.
         label: t('help.title'),
         submenu: [
-          {
-            click: async () => {
-              await shell.openExternal(OFFICIAL_SITE);
-            },
-            label: t('help.visitWebsite'),
-          },
-          {
-            click: async () => {
-              await shell.openExternal(GITHUB);
-            },
-            label: t('help.githubRepo'),
-          },
-          { type: 'separator' },
           {
             click: () => {
               this.app.browserManager.retrieveByIdentifier('processExplorer').show();

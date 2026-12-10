@@ -1,5 +1,6 @@
 'use client';
 
+import { isDesktop } from '@lobechat/const';
 import { agentDisplayName } from '@lobechat/types';
 import {
   ActionIcon,
@@ -1036,14 +1037,17 @@ const PlatformDetail = memo<PlatformDetailProps>(
                         name: platformDef.name,
                       })}
                     </span>
-                    <Button
-                      icon={<ExternalLink size="1em" />}
-                      size={'small'}
-                      variant={'primary'}
-                      onClick={handlePaidFeatureUpgrade}
-                    >
-                      {t(`channel.paidFeature.cta.${paidFeatureScope}`)}
-                    </Button>
+                    {/* Free-only desktop: no paid upgrade path to Plans. */}
+                    {!isDesktop && (
+                      <Button
+                        icon={<ExternalLink size="1em" />}
+                        size={'small'}
+                        variant={'primary'}
+                        onClick={handlePaidFeatureUpgrade}
+                      >
+                        {t(`channel.paidFeature.cta.${paidFeatureScope}`)}
+                      </Button>
+                    )}
                   </Flexbox>
                 }
               />

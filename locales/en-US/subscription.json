@@ -549,6 +549,7 @@
   "limitation.insufficientBudget.rescue.wait.hintUltra": "Or switch to a Plus model to keep chatting, or wait for the reset. It's free.",
   "limitation.insufficientBudget.retry": "Retry",
   "limitation.insufficientBudget.shortfall": "Shortfall",
+  "limitation.insufficientBudget.startFree": "Start Free",
   "limitation.insufficientBudget.title": "Insufficient balance",
   "limitation.insufficientBudget.window.desc": "You've reached your {{rules}}.",
   "limitation.insufficientBudget.window.duration.days": "{{count}} d",

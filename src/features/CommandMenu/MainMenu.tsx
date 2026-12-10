@@ -1,4 +1,5 @@
 import { SOCIAL_URL } from '@lobechat/business-const';
+import { isDesktop } from '@lobechat/const';
 import { DiscordIcon, GithubIcon } from '@lobehub/ui/icons';
 import { Command } from 'cmdk';
 import {
@@ -167,47 +168,51 @@ const MainMenu = memo(() => {
           })}
       </Command.Group>
 
-      <Command.Group heading={t('cmdk.about')}>
-        <CommandItem
-          icon={<FeatherIcon />}
-          keywords={t('cmdk.keywords.contactUs').split(' ')}
-          value="contact-via-email"
-          onSelect={() => {
-            // Close the palette through the context handler (which runs the exit
-            // animation and clears the local `isVisible` state) before opening the
-            // modal. `openFeedbackModal` only flips the store flag, which alone
-            // doesn't unmount the palette — so without this it stays on screen.
-            onClose();
-            openFeedbackModal();
-          }}
-        >
-          {t('cmdk.contactUs')}
-        </CommandItem>
-        <CommandItem
-          icon={<GithubIcon />}
-          keywords={t('cmdk.keywords.submitIssue').split(' ')}
-          value="submit-issue"
-          onSelect={() => handleExternalLink(FEEDBACK)}
-        >
-          {t('cmdk.submitIssue')}
-        </CommandItem>
-        <CommandItem
-          icon={<Star />}
-          keywords={t('cmdk.keywords.starGitHub').split(' ')}
-          value="star-github"
-          onSelect={() => handleExternalLink(SOCIAL_URL.github)}
-        >
-          {t('cmdk.starOnGitHub')}
-        </CommandItem>
-        <CommandItem
-          icon={<DiscordIcon />}
-          keywords={t('cmdk.keywords.discord').split(' ')}
-          value="discord"
-          onSelect={() => handleExternalLink(SOCIAL_URL.discord)}
-        >
-          {t('cmdk.communitySupport')}
-        </CommandItem>
-      </Command.Group>
+      {/* Free-only desktop: the About group is all links out — feedback mail,
+          GitHub issues, starring the repo, Discord — so it is hidden here. */}
+      {!isDesktop && (
+        <Command.Group heading={t('cmdk.about')}>
+          <CommandItem
+            icon={<FeatherIcon />}
+            keywords={t('cmdk.keywords.contactUs').split(' ')}
+            value="contact-via-email"
+            onSelect={() => {
+              // Close the palette through the context handler (which runs the exit
+              // animation and clears the local `isVisible` state) before opening the
+              // modal. `openFeedbackModal` only flips the store flag, which alone
+              // doesn't unmount the palette — so without this it stays on screen.
+              onClose();
+              openFeedbackModal();
+            }}
+          >
+            {t('cmdk.contactUs')}
+          </CommandItem>
+          <CommandItem
+            icon={<GithubIcon />}
+            keywords={t('cmdk.keywords.submitIssue').split(' ')}
+            value="submit-issue"
+            onSelect={() => handleExternalLink(FEEDBACK)}
+          >
+            {t('cmdk.submitIssue')}
+          </CommandItem>
+          <CommandItem
+            icon={<Star />}
+            keywords={t('cmdk.keywords.starGitHub').split(' ')}
+            value="star-github"
+            onSelect={() => handleExternalLink(SOCIAL_URL.github)}
+          >
+            {t('cmdk.starOnGitHub')}
+          </CommandItem>
+          <CommandItem
+            icon={<DiscordIcon />}
+            keywords={t('cmdk.keywords.discord').split(' ')}
+            value="discord"
+            onSelect={() => handleExternalLink(SOCIAL_URL.discord)}
+          >
+            {t('cmdk.communitySupport')}
+          </CommandItem>
+        </Command.Group>
+      )}
     </>
   );
 });

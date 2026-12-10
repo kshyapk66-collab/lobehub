@@ -39,7 +39,7 @@ export default class NotificationCtr extends ControllerModule {
     }
 
     const notification = new Notification({
-      body: 'LobeHub can now send you notifications.',
+      body: '4LE AI can now send you notifications.',
       title: 'Notification Permission',
     });
 

@@ -1,3 +1,4 @@
+import { isDesktop } from '@lobechat/const';
 import {
   ActionIcon,
   Button,
@@ -32,6 +33,7 @@ import { catalogStyles } from '../Catalog/styles';
 import BackLink from './BackLink';
 import { CustomSkills, useCustomSkills } from './CustomSkills';
 import GithubImportPage from './github/GithubImportPage';
+import InstallAllMarketSkillsButton from './InstallAllMarketSkillsButton';
 import { GithubAddressRow } from './github/GithubRows';
 import {
   GithubSearchResults,
@@ -468,7 +470,13 @@ const SkillsPageContent = memo(() => {
   return (
     <>
       <DiscoverCatalogHeader
-        action={<SkillImportMenu onOpenGithub={() => setGithubUrl('')} />}
+        action={
+          <Flexbox horizontal gap={8}>
+            {/* Desktop only: the web Marketplace keeps its one-by-one install. */}
+            {!q && isDesktop && <InstallAllMarketSkillsButton />}
+            <SkillImportMenu onOpenGithub={() => setGithubUrl('')} />
+          </Flexbox>
+        }
         kind={'skill'}
       />
       <Flexbox gap={20}>{q ? <SearchResults query={q} /> : <Catalog />}</Flexbox>

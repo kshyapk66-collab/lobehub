@@ -779,6 +779,21 @@ export default {
   'externalAgentConfig.redetect': 'Re-detect',
   'externalAgentConfig.selectDevice': 'Select a device',
 
+  'fourleKeys.desc':
+    'The four keys this 4LE setup needs, in one place. Paste each key once — chat, embeddings and web search pick them up automatically.',
+  'fourleKeys.google.desc': 'Gemini chat and embedding models.',
+  'fourleKeys.huggingface.desc': 'HuggingFace Inference models.',
+  'fourleKeys.localOnlyNote':
+    'Keys stay on this device, in your encrypted settings. They are never put in the repo — this fork is public, and any key in the repo would be stolen.',
+  'fourleKeys.notSet': 'Not set',
+  'fourleKeys.openrouter.desc':
+    'Chat and embedding models on OpenRouter (4LE Fast, 4LE Pro, 4LE Lite).',
+  'fourleKeys.save': 'Save keys',
+  'fourleKeys.saveFailed': 'Could not save the keys. Please try again.',
+  'fourleKeys.saved': 'Saved',
+  'fourleKeys.savedMessage': 'Keys saved.',
+  'fourleKeys.tavily.desc': 'Web search. A saved key also turns Tavily on as a search channel.',
+
   'checking': 'Checking...',
 
   // Credentials Management
@@ -2103,6 +2118,8 @@ export default {
   'settingsSearch.tabKeywords.credits': 'usage, balance, top up, recharge, buy top-up pack',
   'settingsSearch.tabKeywords.creds': 'credentials, secrets, oauth',
   'settingsSearch.tabKeywords.devices': 'devices, sessions, logged in devices',
+  'settingsSearch.tabKeywords.fourleKeys':
+    '4le, 4le keys, fourle keys, openrouter, gemini, huggingface, tavily, api key, apikey',
   'settingsSearch.tabKeywords.hotkey': 'hotkey, shortcut, keyboard',
   'settingsSearch.tabKeywords.labels': 'labels, tags, grouping',
   'settingsSearch.tabKeywords.labs': 'labs, experiment, beta, preview, developer',
@@ -2539,6 +2556,7 @@ When I am ___, I need ___
   'tab.devices': 'Devices',
   'tab.diagnostics': 'Diagnostics & debugging',
   'tab.experiment': 'Experiment',
+  'tab.fourleKeys': '4LE Keys',
   'tab.hotkey': 'Hotkeys',
   'tab.image': 'Image generation',
   'tab.importFromGithub': 'Import from GitHub',
@@ -6076,6 +6094,21 @@ When I am ___, I need ___
   'market.skills.import.archive': 'Import local archive',
   'market.skills.import.url': 'Import from link',
   'market.skills.install': 'Install',
+  'market.skills.installAll.cancel': 'Cancel',
+  'market.skills.installAll.cancelled':
+    'Install cancelled — {{installed}} of {{total}} skills installed',
+  'market.skills.installAll.confirmContent':
+    'This installs all {{count}} Marketplace skills into your library, so every assistant can turn them on. It may take a while.',
+  'market.skills.installAll.confirmOk': 'Install all',
+  'market.skills.installAll.confirmTitle': 'Install all skills?',
+  'market.skills.installAll.done': '{{installed}} of {{total}} skills installed',
+  'market.skills.installAll.donePartial':
+    '{{installed}} of {{total}} skills installed, {{failed}} failed',
+  'market.skills.installAll.failed': 'Couldn’t install the skills. Try again later.',
+  'market.skills.installAll.install': 'Install all',
+  'market.skills.installAll.installing': 'Installing {{done}} of {{total}}…',
+  'market.skills.installAll.listing': 'Listing skills…',
+  'market.skills.installAll.nothingNew': 'All Marketplace skills are already installed',
   'market.skills.installFailed': "Couldn't install. Try again later.",
   'market.skills.installed': 'Installed',
   'market.skills.installedGroup': 'Installed',
@@ -6107,13 +6140,11 @@ When I am ___, I need ___
     "Couldn't save the label. Check your network and try again.",
   'workspace.auditLog.actions.budget.model_policy_removed': 'Model tier rule removed',
   'workspace.auditLog.actions.budget.model_policy_updated': 'Model tier rule updated',
-  'usage.balance.add': 'Add Balance',
   'usage.balance.desc':
     "Cloud balance is real money on LobeHub's server. This app can't add free Cloud balance.",
+  'usage.balance.freeSetup': 'Set up free keys',
   'usage.balance.localNote':
     'Runs on this PC use no cloud device time — unlimited on this machine. If you pick a cloud device, Cloud\'s own balance rules still apply.',
-  'usage.balance.openFailed':
-    "Couldn't open the billing page. Copy this address into your browser:",
   'usage.balance.title': 'Balance',
   'usage.costUsd': 'Cost (USD)',
   'usage.empty.desc': 'Sign in to a server to see usage.',

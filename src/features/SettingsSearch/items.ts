@@ -160,6 +160,18 @@ export const TAB_SEARCH_EN_KEYWORDS: Partial<Record<string, string[]>> = {
     'language model',
     'custom provider',
   ],
+  // 4LE fork: built-in keys page.
+  [SettingsTabs.FourLEKeys]: [
+    '4le',
+    '4le keys',
+    'fourle keys',
+    'openrouter',
+    'gemini',
+    'huggingface',
+    'tavily',
+    'api key',
+    'apikey',
+  ],
   [SettingsTabs.Proxy]: ['proxy', 'network', 'connection', 'proxy settings'],
   [SettingsTabs.Referral]: ['referral', 'invite', 'rewards', 'bonus'],
   [SettingsTabs.ServiceModel]: [
@@ -232,6 +244,8 @@ export const TAB_SEARCH_KEYWORDS_KEYS: Partial<Record<string, string>> = {
   [SettingsTabs.Plans]: 'settingsSearch.tabKeywords.plans',
   [SettingsTabs.Profile]: 'settingsSearch.tabKeywords.profile',
   [SettingsTabs.Provider]: 'settingsSearch.tabKeywords.provider',
+  // 4LE fork: locale key reported to the coordinator (see report).
+  [SettingsTabs.FourLEKeys]: 'settingsSearch.tabKeywords.fourleKeys',
   [SettingsTabs.Proxy]: 'settingsSearch.tabKeywords.proxy',
   [SettingsTabs.Referral]: 'settingsSearch.tabKeywords.referral',
   [SettingsTabs.ServiceModel]: 'settingsSearch.tabKeywords.serviceModel',

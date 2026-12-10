@@ -224,12 +224,22 @@ export const useWorkspaceSettingCategory = (): WorkspaceSettingCategoryGroup[] =
               key: WorkspaceSettingsTabs.Stats,
               label: tAuth('tab.stats'),
             },
+            // Desktop is free-only: the Plans & billing group below is
+            // hidden there, so Usage lives in the Workspace group instead.
+            isDesktop && {
+              icon: ChartPieIcon,
+              key: WorkspaceSettingsTabs.Usage,
+              label: t('tab.usage'),
+            },
           ].filter(Boolean) as WorkspaceSettingCategoryItem[],
           key: WorkspaceSettingsGroupKey.General,
           scope: 'space',
           title: t('workspaceSetting.group.workspace'),
         },
-        {
+        // Paid plans, credits, budgets and billing live on LobeHub Cloud
+        // only. The desktop app is free-only, so the whole group is hidden
+        // there; Usage moves into the Workspace group above.
+        !isDesktop && {
           items: [
             {
               icon: Map,

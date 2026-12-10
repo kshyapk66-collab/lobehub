@@ -535,6 +535,7 @@ export default {
   'limitation.insufficientBudget.rescue.upgrade.title': 'Upgrade to {{plan}}',
   'limitation.insufficientBudget.retry': 'Retry',
   'limitation.insufficientBudget.shortfall': 'Shortfall',
+  'limitation.insufficientBudget.startFree': 'Start Free',
   'limitation.insufficientBudget.title': 'Insufficient balance',
   'limitation.workspace.insufficientBudget.available': 'Available balance',
   'limitation.workspace.insufficientBudget.desc':

@@ -555,7 +555,8 @@ const LoginStep = memo<LoginStepProps>(({ mode = 'onboarding', onBack, onNext })
       <Flexbox align={'flex-start'} gap={16} style={{ width: '100%' }} width={'100%'}>
         {renderCloudContent()}
         <Flexbox horizontal justify={'center'} style={{ width: '100%' }}>
-          {hasLegacyLocalDb && (
+          {/* Free-only desktop: no link out to the LobeHub migration docs. */}
+          {!isDesktop && hasLegacyLocalDb && (
             <Button
               style={{ padding: 0 }}
               variant={'link'}

@@ -1,5 +1,6 @@
 'use client';
 
+import { isDesktop } from '@lobechat/const';
 import {
   Alert,
   Block,
@@ -313,14 +314,17 @@ const WechatDetail = memo<WechatDetailProps>(({ access, name, onBack }) => {
             message={
               <Flexbox horizontal align="center" gap={12} justify="space-between">
                 <span>{t('messenger.wechat.paidTitle')}</span>
-                <Button
-                  icon={<Icon icon={ExternalLinkIcon} />}
-                  size="small"
-                  variant="primary"
-                  onClick={() => navigate('/settings/plans')}
-                >
-                  {t('messenger.wechat.upgradeCta')}
-                </Button>
+                {/* Free-only desktop: no paid upgrade path to Plans. */}
+                {!isDesktop && (
+                  <Button
+                    icon={<Icon icon={ExternalLinkIcon} />}
+                    size="small"
+                    variant="primary"
+                    onClick={() => navigate('/settings/plans')}
+                  >
+                    {t('messenger.wechat.upgradeCta')}
+                  </Button>
+                )}
               </Flexbox>
             }
           />

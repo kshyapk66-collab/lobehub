@@ -549,6 +549,7 @@
   "limitation.insufficientBudget.rescue.wait.hintUltra": "也可以切换到 Plus 模型继续对话，或等额度重置后重试，无需付费。",
   "limitation.insufficientBudget.retry": "重试",
   "limitation.insufficientBudget.shortfall": "缺口金额",
+  "limitation.insufficientBudget.startFree": "免费开始",
   "limitation.insufficientBudget.title": "余额不足",
   "limitation.insufficientBudget.window.desc": "{{rules}}已用完。",
   "limitation.insufficientBudget.window.duration.days": "{{count}} 天",

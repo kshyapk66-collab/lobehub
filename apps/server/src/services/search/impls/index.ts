@@ -32,9 +32,13 @@ export enum SearchImplType {
 
 /**
  * Create a search service implementation instance
+ *
+ * `options.tavilyApiKey` (4LE fork) is the calling user's saved Tavily key;
+ * only the Tavily impl takes it, every other impl ignores it.
  */
 export const createSearchServiceImpl = (
   type: SearchImplType = SearchImplType.SearXNG,
+  options?: { tavilyApiKey?: string },
 ): SearchServiceImpl => {
   switch (type) {
     case SearchImplType.Anspire: {
@@ -78,7 +82,7 @@ export const createSearchServiceImpl = (
     }
 
     case SearchImplType.Tavily: {
-      return new TavilyImpl();
+      return new TavilyImpl(options?.tavilyApiKey);
     }
 
     default: {

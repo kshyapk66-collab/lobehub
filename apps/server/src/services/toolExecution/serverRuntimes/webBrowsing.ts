@@ -4,7 +4,10 @@ import { WebBrowsingExecutionRuntime } from '@lobechat/builtin-tool-web-browsing
 
 import { AgentDocumentsService } from '@/server/services/agentDocuments';
 import { SearchService } from '@/server/services/search';
-import { getUserChannelPreferences } from '@/server/services/search/userChannels';
+import {
+  getUserChannelPreferences,
+  getUserTavilyApiKey,
+} from '@/server/services/search/userChannels';
 import { WebBrowsingDocumentService } from '@/server/services/webBrowsing';
 
 import { type ServerRuntimeRegistration } from './types';
@@ -19,6 +22,9 @@ export const webBrowsingRuntime: ServerRuntimeRegistration = {
     // service falls back to the server default channel order.
     const userChannels =
       userId && serverDB ? await getUserChannelPreferences(serverDB, userId) : undefined;
+    // 4LE fork: the caller's saved Tavily key (4LE Keys page), if any.
+    const tavilyApiKey =
+      userId && serverDB ? await getUserTavilyApiKey(serverDB, userId) : undefined;
 
     return new WebBrowsingExecutionRuntime({
       canReadSavedDocuments: !!context.enabledToolIds?.includes(AgentDocumentsIdentifier),
@@ -50,7 +56,7 @@ export const webBrowsingRuntime: ServerRuntimeRegistration = {
             },
           }
         : undefined,
-      searchService: new SearchService({ userChannels }),
+      searchService: new SearchService({ tavilyApiKey, userChannels }),
     });
   },
   identifier: WebBrowsingManifest.identifier,

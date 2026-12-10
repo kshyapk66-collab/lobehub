@@ -1,4 +1,5 @@
 import VoiceDictation from '../Dictation';
+import VoiceAssistant from '../VoiceAssistant';
 import VoiceMessage from '../VoiceMessage';
 import AgentMode from './AgentMode';
 import Clear from './Clear';
@@ -32,6 +33,7 @@ export const actionMap = {
   temperature: Params,
   tools: Tools,
   typo: Typo,
+  voiceAssistant: VoiceAssistant,
   voiceDictation: VoiceDictation,
   voiceMessage: VoiceMessage,
 } as const;

@@ -15,6 +15,7 @@ import Conversation from '../conversation';
 import Creds from '../creds';
 import Devices from '../devices';
 import Environments from '../environments';
+import FourLEKeys from '../fourle-keys';
 import Hotkey from '../hotkey';
 import Labels from '../labels';
 import Labs from '../labs';
@@ -40,6 +41,8 @@ export const componentMap = {
   [SettingsTabs.Appearance]: Appearance,
   [SettingsTabs.Conversation]: Conversation,
   [SettingsTabs.Provider]: Provider,
+  // 4LE fork: keep in sync with componentMap.ts (componentMap.sync.test.ts).
+  [SettingsTabs.FourLEKeys]: FourLEKeys,
   [SettingsTabs.ServiceModel]: ServiceModel,
   [SettingsTabs.Memory]: Memory,
   [SettingsTabs.Notification]: DesktopNotificationSettings,

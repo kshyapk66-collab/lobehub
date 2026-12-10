@@ -6,7 +6,10 @@ import { getServerDB } from '@/database/core/db-adaptor';
 import { authedProcedure, router } from '@/libs/trpc/lambda';
 import { trpc } from '@/libs/trpc/lambda/init';
 import { SearchService } from '@/server/services/search';
-import { getUserChannelPreferences } from '@/server/services/search/userChannels';
+import {
+  getUserChannelPreferences,
+  getUserTavilyApiKey,
+} from '@/server/services/search/userChannels';
 
 // This surface executes external search/crawl providers and spends server-side
 // search quota — unlike the lambda `search` namespace (app content search),
@@ -43,13 +46,16 @@ const searchProcedure = authedProcedure.use(requireModelInvokeForRestrictedKeys)
  */
 const createUserSearchService = async (userId: string) => {
   let userChannels;
+  // 4LE fork: the user's saved Tavily key (4LE Keys page), if any.
+  let tavilyApiKey;
   try {
     const serverDB = await getServerDB();
     userChannels = await getUserChannelPreferences(serverDB, userId);
+    tavilyApiKey = await getUserTavilyApiKey(serverDB, userId);
   } catch {
     // No server database configured — fall back to the server default order.
   }
-  return new SearchService({ userChannels });
+  return new SearchService({ tavilyApiKey, userChannels });
 };
 
 export const searchRouter = router({

@@ -386,9 +386,9 @@ export default class ImessageBridgeService extends ServiceModule {
       try {
         detail = await response.text();
       } catch (error) {
-        logger.warn('Failed to read LobeHub webhook error response:', error);
+        logger.warn('Failed to read 4LE AI webhook error response:', error);
       }
-      throw new Error(detail || `LobeHub webhook failed with HTTP ${response.status}`);
+      throw new Error(detail || `4LE AI webhook failed with HTTP ${response.status}`);
     }
   }
 }

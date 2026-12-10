@@ -97,6 +97,8 @@ export enum SettingsTabs {
   Creds = 'credential',
   Devices = 'devices',
   Environments = 'environments',
+  /** 4LE fork: built-in keys page (`/settings/fourle-keys`). */
+  FourLEKeys = 'fourle-keys',
   Hotkey = 'hotkey',
   /** @deprecated Use ServiceModel instead */
   Image = 'image',

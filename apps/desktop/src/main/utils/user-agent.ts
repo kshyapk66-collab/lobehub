@@ -2,7 +2,7 @@ import { app } from 'electron';
 
 type RequestHeaders = Headers | Record<string, number | string | string[] | undefined>;
 
-const DESKTOP_USER_AGENT_NAME = 'LobeHub Desktop';
+const DESKTOP_USER_AGENT_NAME = '4LE AI Desktop';
 
 export const getDesktopUserAgent = () => `${DESKTOP_USER_AGENT_NAME}/${app.getVersion()}`;
 

@@ -85,7 +85,8 @@ export const useMenu = () => {
   ];
 
   const helps: MenuProps['items'] = [
-    showCloudPromotion && {
+    // Free-only desktop: no link out to LobeHub Cloud.
+    showCloudPromotion && !isDesktop && {
       icon: <Icon icon={Cloudy} />,
       key: 'cloud',
       label: (

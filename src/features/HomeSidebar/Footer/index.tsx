@@ -1,6 +1,7 @@
 'use client';
 
 import { SOCIAL_URL } from '@lobechat/business-const';
+import { isDesktop } from '@lobechat/const';
 import { type DropdownItem } from '@lobehub/ui';
 import { ActionIcon, DropdownMenu, Flexbox, Icon } from '@lobehub/ui';
 import { DiscordIcon, GithubIcon } from '@lobehub/ui/icons';
@@ -125,43 +126,60 @@ const Footer = memo(() => {
             },
           ]
         : [];
-    const inviteGroup: FooterMenuItems = enableBusinessFeatures
-      ? [
-          {
-            icon: <Icon icon={Send} />,
-            key: 'inviteFriend',
-            label: (
-              <WorkspaceLink to="/settings/referral">{t('userPanel.inviteFriend')}</WorkspaceLink>
-            ),
-          },
-        ]
-      : [];
+    // Free-only desktop: the referral page is a null stub here, so the
+    // invite link would open a blank page.
+    const inviteGroup: FooterMenuItems =
+      enableBusinessFeatures && !isDesktop
+        ? [
+            {
+              icon: <Icon icon={Send} />,
+              key: 'inviteFriend',
+              label: (
+                <WorkspaceLink to="/settings/referral">{t('userPanel.inviteFriend')}</WorkspaceLink>
+              ),
+            },
+          ]
+        : [];
     // Getting help: read the docs, report what broke, or reach a person.
+    // Free-only desktop: docs, feedback mail and the changelog all leave
+    // the app for LobeHub pages, so they are hidden here.
     const helpGroup: FooterMenuItems = [
-      {
-        icon: <Icon icon={Book} />,
-        key: 'docs',
-        label: (
-          <a href={DOCUMENTS_REFER_URL} rel="noopener noreferrer" target="_blank">
-            {t('userPanel.docs')}
-          </a>
-        ),
-      },
+      ...(!isDesktop
+        ? [
+            {
+              icon: <Icon icon={Book} />,
+              key: 'docs',
+              label: (
+                <a href={DOCUMENTS_REFER_URL} rel="noopener noreferrer" target="_blank">
+                  {t('userPanel.docs')}
+                </a>
+              ),
+            },
+          ]
+        : []),
       ...(enableBugReport && bugReportItem ? [bugReportItem] : []),
-      {
-        icon: <Icon icon={Feather} />,
-        key: 'feedback',
-        label: t('userPanel.feedback'),
-        onClick: handleOpenFeedbackModal,
-      },
+      ...(!isDesktop
+        ? [
+            {
+              icon: <Icon icon={Feather} />,
+              key: 'feedback',
+              label: t('userPanel.feedback'),
+              onClick: handleOpenFeedbackModal,
+            },
+          ]
+        : []),
     ];
     const productGroup: FooterMenuItems = [
-      {
-        icon: <Icon icon={FileClockIcon} />,
-        key: 'changelog',
-        label: t('changelog'),
-        onClick: handleOpenChangelogModal,
-      },
+      ...(!isDesktop
+        ? [
+            {
+              icon: <Icon icon={FileClockIcon} />,
+              key: 'changelog',
+              label: t('changelog'),
+              onClick: handleOpenChangelogModal,
+            },
+          ]
+        : []),
       ...(footer.layout === 'compact'
         ? [
             {
@@ -185,17 +203,22 @@ const Footer = memo(() => {
           ]
         : []),
     ];
+    // Free-only desktop: no links out to Discord or GitHub.
     const communityGroup: FooterMenuItems = [
-      {
-        icon: <Icon icon={DiscordIcon} />,
-        key: 'discord',
-        label: (
-          <a href={SOCIAL_URL.discord} rel="noopener noreferrer" target="_blank">
-            {t('userPanel.discord')}
-          </a>
-        ),
-      },
-      ...(footer.layout === 'compact' && !footer.hideGitHub
+      ...(!isDesktop
+        ? [
+            {
+              icon: <Icon icon={DiscordIcon} />,
+              key: 'discord',
+              label: (
+                <a href={SOCIAL_URL.discord} rel="noopener noreferrer" target="_blank">
+                  {t('userPanel.discord')}
+                </a>
+              ),
+            },
+          ]
+        : []),
+      ...(footer.layout === 'compact' && !footer.hideGitHub && !isDesktop
         ? [
             {
               icon: <Icon icon={GithubIcon} />,
@@ -277,7 +300,7 @@ const Footer = memo(() => {
                 size={FOOTER_ICON_SIZE}
               />
             </DropdownMenu>
-            {!footer.hideGitHub && (
+            {!footer.hideGitHub && !isDesktop && (
               <a aria-label={'GitHub'} href={GITHUB} rel="noopener noreferrer" target={'_blank'}>
                 <ActionIcon icon={GithubIcon} size={FOOTER_ICON_SIZE} title={'GitHub'} />
               </a>

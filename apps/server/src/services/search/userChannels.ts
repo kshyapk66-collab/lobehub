@@ -4,6 +4,26 @@ import type { UserChannelPreferences, UserToolConfig } from '@lobechat/types';
 import { UserModel } from '@/database/models/user';
 
 /**
+ * Read the caller's saved Tavily key from user settings (`keyVaults.tavily`,
+ * entered on the 4LE Keys settings page). The column is decrypted by
+ * `UserModel.getUserSettings()`; a missing key degrades to `undefined` (the
+ * server env var then applies) rather than breaking search.
+ */
+export const getUserTavilyApiKey = async (
+  serverDB: LobeChatDatabase,
+  userId: string,
+): Promise<string | undefined> => {
+  try {
+    const settings = await new UserModel(serverDB, userId).getUserSettings();
+    const apiKey = settings?.keyVaults?.tavily?.apiKey;
+    return apiKey?.trim() || undefined;
+  } catch (e) {
+    console.error('[SearchService] failed to read user Tavily key:', (e as Error).message);
+    return undefined;
+  }
+};
+
+/**
  * Read the caller's search / crawl channel preferences (ordered search providers
  * / crawler impls) from user settings.
  *

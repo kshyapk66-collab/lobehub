@@ -44,7 +44,11 @@ const About = memo<{ mobile?: boolean }>(({ mobile }) => {
       <Flexbox gap={20} paddingBlock={20} width={'100%'}>
         <Version mobile={mobile} />
         {isDesktop && <UpdateChannel mobile={mobile} />}
-        <Divider style={{ marginBlock: 0 }} />
+        {/* Free-only desktop: no links out to the blog, socials, contact
+            mailboxes or LobeHub legal pages. Web keeps them. */}
+        {!isDesktop && (
+          <>
+            <Divider style={{ marginBlock: 0 }} />
         <AboutList
           grid
           ItemRender={ItemCard}
@@ -121,6 +125,8 @@ const About = memo<{ mobile?: boolean }>(({ mobile }) => {
             },
           ]}
         />
+          </>
+        )}
       </Flexbox>
     </Form.Group>
   );

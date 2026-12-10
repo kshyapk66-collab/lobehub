@@ -17,8 +17,18 @@ const log = debug('lobe-search:Tavily');
  * Primarily used for web crawling
  */
 export class TavilyImpl implements SearchServiceImpl {
+  // 4LE fork: a per-user key saved on the 4LE Keys settings page
+  // (`user_settings.keyVaults.tavily`, read by `getUserTavilyApiKey`). It wins
+  // over the server env var; with neither set, requests go out unauthenticated
+  // exactly as before.
+  private readonly userApiKey?: string;
+
+  constructor(apiKey?: string) {
+    this.userApiKey = apiKey?.trim() || undefined;
+  }
+
   private get apiKey(): string | undefined {
-    return process.env.TAVILY_API_KEY;
+    return this.userApiKey || process.env.TAVILY_API_KEY;
   }
 
   private get baseUrl(): string {

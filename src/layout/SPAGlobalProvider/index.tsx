@@ -5,6 +5,7 @@ import { domMax, LazyMotion } from 'motion/react';
 import { Component, type CSSProperties, lazy, memo, type PropsWithChildren, Suspense } from 'react';
 
 import { LobeAnalyticsProviderWrapper } from '@/components/Analytics/LobeAnalyticsProviderWrapper';
+import ClickRipple from '@/components/ClickRipple';
 import { DragUploadProvider } from '@/components/DragUploadZone/DragUploadProvider';
 import { isDesktop } from '@/const/version';
 import { useDevDockMounted } from '@/hooks/useDevDockMounted';
@@ -100,6 +101,7 @@ const SPAGlobalProvider = memo<PropsWithChildren>(({ children }) => {
                   <LobeAnalyticsProviderWrapper>
                     <PrePaintSignal>
                       <BuiltinAgentInitialization />
+                      <ClickRipple />
                       <DevDockLayout>{children}</DevDockLayout>
                     </PrePaintSignal>
                   </LobeAnalyticsProviderWrapper>

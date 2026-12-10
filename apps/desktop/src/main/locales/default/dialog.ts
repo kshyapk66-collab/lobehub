@@ -12,7 +12,7 @@ const dialog = {
   'error.message': 'An error occurred',
   'error.title': 'Error',
   'fullDiskAccess.message':
-    'LobeHub needs Full Disk Access to read files and enable knowledge base features. Please grant access in System Settings.',
+    '4LE AI needs Full Disk Access to read files and enable knowledge base features. Please grant access in System Settings.',
   'fullDiskAccess.openSettings': 'Open Settings',
   'fullDiskAccess.skip': 'Later',
   'fullDiskAccess.title': 'Full Disk Access Required',
@@ -38,7 +38,7 @@ const dialog = {
   'permissionGuide.waiting.title': 'Drag into the list above',
   'screenCaptureAccess.cancel': 'Later',
   'screenCaptureAccess.detail':
-    'Open System Settings, enable Screen Recording for LobeHub, then try Quick Composer again.',
+    'Open System Settings, enable Screen Recording for 4LE AI, then try Quick Composer again.',
   'screenCaptureAccess.message':
     'Quick Composer needs Screen Recording permission before it can capture screenshots.',
   'screenCaptureAccess.openSettings': 'Open Settings',

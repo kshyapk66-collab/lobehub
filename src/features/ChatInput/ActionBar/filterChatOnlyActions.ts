@@ -11,6 +11,7 @@ const CHAT_ONLY_ACTIONS = new Set<ActionKey>([
   'plus',
   'promptTransform',
   'typo',
+  'voiceAssistant',
   'voiceDictation',
 ]);
 

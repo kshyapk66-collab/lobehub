@@ -208,14 +208,16 @@ interface BuildContextCommandsOptions {
 
 /**
  * Build the full command map, optionally appending business-only entries.
+ * The desktop app is free-only, so Plans/Credits never join the palette there.
  */
 export const buildContextCommands = ({
   enableBusinessFeatures,
 }: BuildContextCommandsOptions): Record<ContextType, ContextCommand[]> => ({
   ...CONTEXT_COMMANDS,
-  settings: enableBusinessFeatures
-    ? [...CONTEXT_COMMANDS.settings, ...BUSINESS_SETTINGS_COMMANDS]
-    : CONTEXT_COMMANDS.settings,
+  settings:
+    enableBusinessFeatures && !isDesktop
+      ? [...CONTEXT_COMMANDS.settings, ...BUSINESS_SETTINGS_COMMANDS]
+      : CONTEXT_COMMANDS.settings,
 });
 
 /**

@@ -52,9 +52,9 @@ const hasAppleCertificate = Boolean(process.env.CSC_LINK);
  * DESKTOP_PRODUCT_NAME; `brandName` here is the channel-less form for
  * user-facing strings.
  */
-const appId = process.env.DESKTOP_APP_ID || 'com.lobehub.lobehub-desktop';
-const brandName = process.env.DESKTOP_PRODUCT_NAME || 'LobeHub';
-const executableName = process.env.DESKTOP_EXECUTABLE_NAME || 'LobeHub';
+const appId = process.env.DESKTOP_APP_ID || 'com.4le.4le-ai-desktop';
+const brandName = process.env.DESKTOP_PRODUCT_NAME || '4LE AI';
+const executableName = process.env.DESKTOP_EXECUTABLE_NAME || '4LE AI';
 // Communication notifications need the restricted
 // `com.apple.developer.usernotifications.communication` entitlement, and
 // macOS refuses to launch an app carrying it without a provisioning profile
@@ -132,7 +132,7 @@ const getPublishConfig = () => {
   console.info(`📦 ${channelPath} channel: No UPDATE_SERVER_URL, falling back to GitHub provider`);
   return [
     {
-      owner: 'lobehub',
+      owner: 'kshyapk66-collab',
       provider: 'github',
       repo: 'lobehub',
     },
@@ -164,9 +164,9 @@ const getProtocolScheme = () => {
     }
     return scheme;
   }
-  if (isCanary) return 'lobehub-canary';
-  if (isNightly) return 'lobehub-nightly';
-  return 'lobehub';
+  if (isCanary) return '4le-ai-canary';
+  if (isNightly) return '4le-ai-nightly';
+  return '4le-ai';
 };
 
 const protocolScheme = getProtocolScheme();

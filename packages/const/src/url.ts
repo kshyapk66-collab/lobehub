@@ -27,7 +27,7 @@ export const LobeHubPath = {
   },
 } as const;
 
-export const GITHUB = 'https://github.com/lobehub/lobehub';
+export const GITHUB = 'https://github.com/kshyapk66-collab/lobehub';
 export const GITHUB_ISSUES = urlJoin(GITHUB, 'issues/new/choose');
 export const CHANGELOG = 'https://lobehub.com/changelog';
 

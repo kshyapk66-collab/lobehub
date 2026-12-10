@@ -22,6 +22,10 @@ export const componentMap = {
   [SettingsTabs.Provider]: dynamic(() => import('../provider'), {
     loading: loading('Settings > Provider'),
   }),
+  // 4LE fork: built-in keys page — the four keys the 4LE setup needs in one place.
+  [SettingsTabs.FourLEKeys]: dynamic(() => import('../fourle-keys'), {
+    loading: loading('Settings > 4LE Keys'),
+  }),
   [SettingsTabs.ServiceModel]: dynamic(() => import('../service-model'), {
     loading: loading('Settings > ServiceModel'),
   }),

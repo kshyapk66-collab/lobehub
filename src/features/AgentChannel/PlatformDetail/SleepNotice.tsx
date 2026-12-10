@@ -1,5 +1,6 @@
 'use client';
 
+import { isDesktop } from '@lobechat/const';
 import { Alert, Button, Flexbox } from '@lobehub/ui';
 import { ExternalLink } from 'lucide-react';
 import { memo } from 'react';
@@ -50,7 +51,8 @@ const SleepNotice = memo<SleepNoticeProps>(
         message={
           <Flexbox horizontal align={'center'} gap={12} justify={'space-between'}>
             <span>{t(`channel.sleep.title.${phase}`)}</span>
-            {upgradable && (
+            {/* Free-only desktop: no paid upgrade path to Plans. */}
+            {upgradable && !isDesktop && (
               <Button
                 icon={<ExternalLink size="1em" />}
                 size={'small'}

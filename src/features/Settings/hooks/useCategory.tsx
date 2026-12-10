@@ -160,7 +160,10 @@ export const useCategory = () => {
 
     // ── Personal space settings: what the personal space owns and spends.
     // Workspaces keep their own copy under `/:workspaceSlug/settings/*`.
-    if (enableBusinessFeatures) {
+    // Paid plans, credits and billing live on LobeHub Cloud only; the
+    // desktop app is free-only, so this group is hidden there (its Usage
+    // page is a null stub in the open-source build anyway).
+    if (enableBusinessFeatures && !isDesktop) {
       const subscriptionItems: CategoryItem[] = [
         { icon: Map, key: SettingsTabs.Plans, label: tSubscription('tab.plans') },
         // An optional business tab, sold alongside the subscription: listed
@@ -195,6 +198,13 @@ export const useCategory = () => {
         icon: Brain,
         key: SettingsTabs.Provider,
         label: t('tab.provider'),
+      },
+      // 4LE fork: the four built-in keys (OpenRouter, Gemini, HuggingFace,
+      // Tavily) in one place, so the user never has to hunt through providers.
+      {
+        icon: KeyIcon,
+        key: SettingsTabs.FourLEKeys,
+        label: t('tab.fourleKeys'),
       },
       {
         icon: Sparkles,

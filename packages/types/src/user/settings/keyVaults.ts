@@ -97,6 +97,16 @@ export interface SearchEngineKeyVaults {
     apiKey?: string;
     baseURL?: string;
   };
+  /**
+   * 4LE fork: Tavily web-search key, entered on the 4LE Keys settings page.
+   * Read server-side by `getUserTavilyApiKey` (`apps/server/src/services/search/`);
+   * a saved key also enables the Tavily channel without `SEARCH_PROVIDERS` env.
+   * Stored encrypted in the `user_settings.keyVaults` column like the other
+   * entries here — never in the repo (this fork is public).
+   */
+  tavily?: {
+    apiKey?: string;
+  };
 }
 
 export interface UserKeyVaults extends SearchEngineKeyVaults {
