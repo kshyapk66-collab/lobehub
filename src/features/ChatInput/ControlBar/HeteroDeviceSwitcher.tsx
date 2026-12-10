@@ -15,7 +15,7 @@ import {
   SettingsIcon,
   ShieldCheckIcon,
 } from 'lucide-react';
-import { memo, type ReactNode, useCallback, useEffect, useState } from 'react';
+import { memo, type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import ManagedDeviceCreateEntry from '@/business/client/features/ManagedDeviceCreateEntry';
@@ -376,6 +376,56 @@ const HeteroDeviceSwitcher = memo<HeteroDeviceSwitcherProps>(({ agentId, placeme
     selectExecutionTarget,
     topicId,
   });
+
+  // 4LE fork — desktop default is this PC. `useSelectExecutionTarget` documents
+  // the `silent` option for exactly this mount-time auto-default; until now
+  // nothing called it, so an agent with no stored target kept the server's
+  // `auto` creation default ("pick an online device every run") — which can
+  // land runs on a managed cloud device and spend cloud device time. A plain
+  // agent whose stored target is nothing yet, or that server `auto` default
+  // (never a pick the user made), silently persists `local` here, so its runs
+  // use this machine. One-shot per agent (localStorage flag): a manual pick
+  // afterwards — Auto, cloud device, sandbox — sticks. Hetero agents are
+  // excluded: they must execute somewhere and the picker has to ask. Existing
+  // topics already pinned to another machine keep that machine; the default
+  // only decides new conversations.
+  // The ref guard keeps a failed save from retrying on every render (the
+  // effective config can get a fresh reference); the flag still lets a later
+  // app session retry, since it is only set after a successful save.
+  const desktopDefaultAttemptedAgent = useRef<string | null>(null);
+  useEffect(() => {
+    if (!isDesktop || isHetero) return;
+    if (!canShowExecutionTargetSelector || isWorkspacePreferenceLoading) return;
+    const stored = agencyConfig?.executionTarget;
+    if (stored !== undefined && stored !== 'auto') return;
+    // A legacy bound device with no stored target is the routing contract —
+    // leave it alone. An `auto` target ignores any leftover binding, and the
+    // `local` write below rebinds this machine, so it is safe to migrate.
+    if (stored === undefined && agencyConfig?.boundDeviceId) return;
+    if (desktopDefaultAttemptedAgent.current === agentId) return;
+    desktopDefaultAttemptedAgent.current = agentId;
+    const flagKey = `4le-desktop-local-default:${agentId}`;
+    try {
+      if (window.localStorage.getItem(flagKey)) return;
+    } catch {
+      return;
+    }
+    void selectExecutionTarget('local', undefined, { silent: true }).then((saved) => {
+      if (!saved) return;
+      try {
+        window.localStorage.setItem(flagKey, '1');
+      } catch {
+        // Non-persistent session: the default is still stored on the agent.
+      }
+    });
+  }, [
+    agencyConfig,
+    agentId,
+    canShowExecutionTargetSelector,
+    isHetero,
+    isWorkspacePreferenceLoading,
+    selectExecutionTarget,
+  ]);
 
   const handleSelect = useCallback(
     async (

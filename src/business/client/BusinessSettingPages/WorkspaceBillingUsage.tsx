@@ -8,7 +8,20 @@ import useSWR from 'swr';
 
 import SettingHeader from '@/features/Settings/features/SettingHeader';
 import { agentQuotaService } from '@/services/agentQuota';
+import { electronSystemService } from '@/services/electron/system';
 import { agentQuotaSelectors, useAgentQuotaStore, type QuotaAccount } from '@/store/agentQuota';
+
+/**
+ * LobeHub Cloud's real top-up page (App Settings → Plans → Credits).
+ * 4LE fork: the in-app Credits tab is an empty stub in the open-source
+ * build, so Add Balance opens Cloud in the system browser instead. Route
+ * verified from the app router (`/settings/credits`, workspace
+ * `/:workspaceSlug/settings/credits`) and the top-up docs
+ * (lobehub.com/docs/usage/subscription/how-to-top-up-credits). Cloud
+ * balance is real money on LobeHub's server — this app cannot create free
+ * Cloud balance. If Cloud moves the page, fix this URL.
+ */
+const CLOUD_CREDITS_URL = 'https://app.lobehub.com/settings/credits';
 
 const accountName = (account: QuotaAccount) =>
   account.label || account.email || account.externalAccountId || account.id;
@@ -121,6 +134,33 @@ const UsageAccountCard = memo<UsageAccountCardProps>(({ account }) => {
 
 UsageAccountCard.displayName = 'UsageAccountCard';
 
+const BalanceSection = memo(() => {
+  const { t } = useTranslation('setting');
+  const [openFailed, setOpenFailed] = useState(false);
+
+  const handleAddBalance = useCallback(() => {
+    void electronSystemService.openExternalLink(CLOUD_CREDITS_URL).catch(() => {
+      setOpenFailed(true);
+    });
+  }, []);
+
+  return (
+    <Block gap={8} padding={16} variant={'outlined'}>
+      <Text strong>{t('usage.balance.title')}</Text>
+      <Text type={'secondary'}>{t('usage.balance.desc')}</Text>
+      <Text type={'secondary'}>{t('usage.balance.localNote')}</Text>
+      <Flexbox horizontal justify={'flex-end'}>
+        <Button onClick={handleAddBalance}>{t('usage.balance.add')}</Button>
+      </Flexbox>
+      {openFailed && (
+        <Alert description={`${t('usage.balance.openFailed')} ${CLOUD_CREDITS_URL}`} type={'error'} />
+      )}
+    </Block>
+  );
+});
+
+BalanceSection.displayName = 'BalanceSection';
+
 /**
  * Desktop-only usage view. Web keeps the Cloud stub (null): the paid usage
  * pages there are supplied by the Cloud overlay, and this local ledger view
@@ -140,6 +180,7 @@ const WorkspaceBillingUsage = () => {
   return (
     <Flexbox gap={16}>
       <SettingHeader title={t('tab.usage')} />
+      <BalanceSection />
       {accountsError ? (
         <Alert description={t('usage.loadFailed')} type={'error'} />
       ) : accounts === undefined ? (

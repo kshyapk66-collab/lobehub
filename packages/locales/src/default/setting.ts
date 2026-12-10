@@ -6107,6 +6107,14 @@ When I am ___, I need ___
     "Couldn't save the label. Check your network and try again.",
   'workspace.auditLog.actions.budget.model_policy_removed': 'Model tier rule removed',
   'workspace.auditLog.actions.budget.model_policy_updated': 'Model tier rule updated',
+  'usage.balance.add': 'Add Balance',
+  'usage.balance.desc':
+    "Cloud balance is real money on LobeHub's server. This app can't add free Cloud balance.",
+  'usage.balance.localNote':
+    'Runs on this PC use no cloud device time — unlimited on this machine. If you pick a cloud device, Cloud\'s own balance rules still apply.',
+  'usage.balance.openFailed':
+    "Couldn't open the billing page. Copy this address into your browser:",
+  'usage.balance.title': 'Balance',
   'usage.costUsd': 'Cost (USD)',
   'usage.empty.desc': 'Sign in to a server to see usage.',
   'usage.empty.title': 'No usage yet',
