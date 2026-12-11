@@ -8,6 +8,7 @@ import {
 
 import { type AIProviderStoreState } from '@/store/aiInfra/initialState';
 import { ModelSearchImplement } from '@/types/search';
+import { isFourLeChatModelAllowed, isFourLeNonChatModelAllowed } from '@/utils/freeModels';
 
 import { modelReasoningConfigKey } from './initialState';
 
@@ -16,8 +17,20 @@ import { modelReasoningConfigKey } from './initialState';
  * replica (`aiModelListMap[providerId]`); `activeAiProvider` is set by the
  * provider page loader, so it names the entry the UI is rendering.
  */
-const activeProviderModelList = (s: AIProviderStoreState): AiProviderModelListItem[] =>
-  (s.activeAiProvider ? s.aiModelListMap[s.activeAiProvider] : undefined) ?? [];
+const activeProviderModelList = (s: AIProviderStoreState): AiProviderModelListItem[] => {
+  const providerId = s.activeAiProvider;
+  const list = (providerId ? s.aiModelListMap[providerId] : undefined) ?? [];
+  // 4LE AI (free only): the provider's Settings model list shows free chat
+  // models only, never GLM, in either language of the list — the enabled,
+  // disabled and search-filtered views below all read through here. Other
+  // model types keep their rows (no free embedding/image model exists in the
+  // bank for the kept providers), minus GLM. See utils/freeModels.
+  return list.filter((item) =>
+    item.type === 'chat'
+      ? isFourLeChatModelAllowed(item, providerId)
+      : isFourLeNonChatModelAllowed(item),
+  );
+};
 
 /** The models of one provider, by id — for callers that hold the id directly. */
 const getAiProviderModelList = (providerId: string) => (s: AIProviderStoreState) =>

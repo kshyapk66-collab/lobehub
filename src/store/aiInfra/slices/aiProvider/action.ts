@@ -38,6 +38,11 @@ import {
 } from '@/types/aiProvider';
 import { AiProviderSourceEnum } from '@/types/aiProvider';
 import { filterEnabledProvidersByModelType, filterHiddenBuiltinModels } from '@/utils/aiProvider';
+import {
+  isFourLeChatModelAllowed,
+  isFourLeNonChatModelAllowed,
+  isFourLeProviderAllowed,
+} from '@/utils/freeModels';
 import { setNamespace } from '@/utils/storeDebug';
 
 import { initialAIModelState } from '../aiModel/initialState';
@@ -151,7 +156,14 @@ const createProviderModelCollector = (
     if (!filteredModels.length) return [];
 
     const normalized = await Promise.all(filteredModels.map((model) => normalizer(model)));
-    return dedupeById(normalized);
+    const deduped = dedupeById(normalized);
+    // 4LE AI (free only): the chat picker shows free models only; every other
+    // picker keeps its models but never a GLM model. Pricing is resolved by
+    // the normalizer above (inline first, model-bank fallback), so the
+    // free/GLM predicates here see the real price. See utils/freeModels.
+    return type === 'chat'
+      ? deduped.filter((model) => isFourLeChatModelAllowed(model, providerId))
+      : deduped.filter((model) => isFourLeNonChatModelAllowed(model));
   };
 };
 
@@ -554,7 +566,11 @@ const aiProviderListLens: ReplicaLens<AiInfraStore, AiProviderListItem[]> = {
   set: (_state, _key, data) =>
     data === undefined
       ? { aiProviderList: [], initAiProviderList: false }
-      : { aiProviderList: data, initAiProviderList: true },
+      : // 4LE AI (free only): Settings → Model Providers shows only the
+        // providers the user's 4 keys cover, plus local Ollama and any
+        // provider the user created himself. Paid-only providers (ZhiPu,
+        // OpenAI, Anthropic, DeepSeek, ...) never reach the menu.
+        { aiProviderList: data.filter(isFourLeProviderAllowed), initAiProviderList: true },
 };
 
 /**

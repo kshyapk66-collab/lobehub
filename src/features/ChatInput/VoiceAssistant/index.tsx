@@ -15,6 +15,8 @@ import { Mic, X } from 'lucide-react';
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { isDesktop } from '@/const/version';
+
 import { ChatInputAction } from '../ActionBar/components/ChatInputAction';
 import RobotIndicator from './RobotIndicator';
 import { useVoiceAssistant } from './useVoiceAssistant';
@@ -83,8 +85,12 @@ const VoiceAssistant = memo(() => {
     toggle,
   } = useVoiceAssistant();
 
-  // Browsers without speech recognition (Firefox) get no mic at all.
-  if (!supported && status === 'idle') return null;
+  // Browsers without speech recognition (Firefox) get no mic at all. On
+  // desktop the mic always shows: Electron ships no Web Speech recognition,
+  // so hiding the button here would leave the desktop app with no voice
+  // button at all. Tapping it without recognition lands in the hook's
+  // MICROPHONE_NOT_SUPPORTED error state instead of crashing.
+  if (!supported && status === 'idle' && !isDesktop) return null;
 
   if (status === 'idle') {
     const disabled = generating || otherAudioModeActive;
